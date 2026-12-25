@@ -1,0 +1,5 @@
+# 速さを設定する
+float64 speed        # 設定したい速さ [m/s]
+---
+bool success         # 受け付けたら true
+string message       # 理由

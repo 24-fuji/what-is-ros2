@@ -1,0 +1,9 @@
+<launch>
+  <arg name="ns" default="robot1" description="名前空間"/>
+  <arg name="listen" default="true" description="listener も動かすか"/>
+  <node pkg="hello_py" exec="talker" namespace="$(var ns)"/>
+  <node pkg="hello_cpp" exec="listener" namespace="$(var ns)" if="$(var listen)"/>
+  <node pkg="hello_py" exec="param_node" output="screen">
+    <param from="$(find-pkg-share hello_bringup)/config/params.yaml"/>
+  </node>
+</launch>

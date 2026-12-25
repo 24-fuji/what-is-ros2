@@ -1,0 +1,8 @@
+# ゴール: いくつから数えるか
+int32 from_number
+---
+# 結果: 最後に数えた数
+int32 last_number
+---
+# フィードバック: 今の数
+int32 current_number

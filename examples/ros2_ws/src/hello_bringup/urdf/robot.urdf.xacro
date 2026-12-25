@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot name="hello_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="wheel_radius" value="0.08"/>
+
+  <material name="blue"><color rgba="0.15 0.49 0.88 1"/></material>
+  <material name="orange"><color rgba="0.96 0.45 0.19 1"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.12"/>
+      <geometry><box size="0.4 0.26 0.12"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.05" length="0.06"/></geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.12 0 0.21"/>
+  </joint>
+
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="0.04"/></geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+    <joint name="${side}_wheel_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="-0.08 ${y} ${wheel_radius}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left" y="0.16"/>
+  <xacro:wheel side="right" y="-0.16"/>
+</robot>
