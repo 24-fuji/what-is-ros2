@@ -1,0 +1,4 @@
+param_node:
+  ros__parameters:
+    robot_name: jiro
+    speed: 0.8
